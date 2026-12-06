@@ -27,6 +27,7 @@ library creates:
 | `<ns>instant-<uuid>`          | `time:Instant`                               | When the evaluation happened                         |
 | `<ns>issue-<uuid>`            | your issue class                             | (Optional) problems detected by the observation      |
 | `<ns>agent-<uuid>`            | the type of the agent (e.g. `prov:SoftwareAgent`) | (Optional) the specific version of the software agent that ran the evaluation, when a version is given |
+| the source document IRI       | `eval:EvaluationData`, `oquo:EvaluationInputData` and, if given, its type | (Optional) the document that was evaluated, as the input data of the evaluation |
 
 `<ns>` is the **data namespace**, by default `https://purl.org/oquo-data/` (also used when the
 namespace given is `null` or blank). Use your own namespace to publish your results.
@@ -53,7 +54,7 @@ mvn install -DskipTests
 
 This builds the library for Java 8 (profile `java8`, active by default). To build it for Java 17,
 add `-Pjava17`. Besides the library, `target/` contains a jar with all its dependencies
-(`oquo-instance-creator-0.0.8-jar-with-dependencies.jar`).
+(`oquo-instance-creator-0.0.10-jar-with-dependencies.jar`).
 
 Then add it to the `pom.xml` of your project:
 
@@ -61,7 +62,7 @@ Then add it to the `pom.xml` of your project:
 <dependency>
     <groupId>es.um.dis.tecnomod</groupId>
     <artifactId>oquo-instance-creator</artifactId>
-    <version>0.0.8</version>
+    <version>0.0.10</version>
 </dependency>
 ```
 
@@ -74,8 +75,9 @@ Each observation is an `ObservationInfoDTO`:
 ```java
 ObservationInfoDTO observation = new ObservationInfoDTO();
 
-// The ontology that was evaluated (its version IRI if available)
+// The document that was evaluated (its version IRI if available) and its type
 observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 
 // The entity that was evaluated, and its type
 observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/GO_0008150");
@@ -98,15 +100,16 @@ observation.setAgentTypeIRI("http://www.w3.org/ns/prov#SoftwareAgent");
 
 | Field                      | Required | Description |
 |----------------------------|:--------:|-------------|
-| `featureOfInterestIRI`     | yes | IRI of the entity that was evaluated (e.g. a class of an ontology, or the ontology itself). |
-| `featureOfInterestTypeIRI` | yes | IRI of the type of that entity (e.g. `owl:Class`, `owl:Ontology`). |
+| `featureOfInterestIRI`     | yes | IRI of the entity that was evaluated (e.g. a class of an ontology, the ontology itself or a knowledge graph). |
+| `featureOfInterestTypeIRI` | yes | IRI of the type of that entity (e.g. `owl:Class`, `owl:Ontology`, `void:Dataset`). |
 | `metricUsedIRI`            | yes | IRI of the metric, as defined in an OQUO module. |
 | `scaleIRI`                 | yes | IRI of the scale the value is measured on. |
 | `scaleTypeIRI`             | yes | IRI of the type of scale, e.g. `https://purl.org/oquo#RawScale`. |
 | `rankingFunctionIRI`       | yes | `http://purl.org/net/QualityModel#HigherBest` or `http://purl.org/net/QualityModel#LowerBest`. |
 | `value`                    | yes | The measured value. Numbers, booleans and strings are stored as typed literals. For ordinal and nominal scales, give the rank, the label or the IRI of the category. |
 | `timestamp`                | yes | When the evaluation took place. |
-| `sourceDocumentIRI`        | no  | IRI of the document that was evaluated. Stored as the evaluation's input data. |
+| `sourceDocumentIRI`        | no  | IRI of the document that was evaluated (e.g. the ontology or the knowledge graph). Stored as the evaluation's input data. |
+| `sourceDocumentTypeIRI`    | no  | IRI of the type of the document that was evaluated, used only with `sourceDocumentIRI` (e.g. `http://rdfs.org/ns/void#Dataset` for a knowledge graph). If not given, the document has no type other than those of input data. Before version 0.0.10, it was always typed as `owl:Ontology`. |
 | `details`                  | no  | Free-text notes, stored as `rdfs:comment` on the quality value. |
 | `issues`                   | no  | Problems detected (`IssueInfoDTO`, see below). |
 | `configurationDataList`    | no  | Configuration used in the evaluation (`ConfigurationInfoDTO`, see below). |
