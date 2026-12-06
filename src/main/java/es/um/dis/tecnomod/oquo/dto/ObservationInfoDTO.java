@@ -16,6 +16,9 @@ public class ObservationInfoDTO implements Serializable {
 	/** The source document IRI. */
 	private String sourceDocumentIRI;
 
+	/** The source document type IRI. */
+	private String sourceDocumentTypeIRI;
+
 	/** The feature of interest IRI. */
 	private String featureOfInterestIRI;
 
@@ -74,6 +77,14 @@ public class ObservationInfoDTO implements Serializable {
 	 */
 	public void setSourceDocumentIRI(String sourceDocumentIRI) {
 		this.sourceDocumentIRI = sourceDocumentIRI;
+	}
+
+	public String getSourceDocumentTypeIRI() {
+		return sourceDocumentTypeIRI;
+	}
+
+	public void setSourceDocumentTypeIRI(String sourceDocumentTypeIRI) {
+		this.sourceDocumentTypeIRI = sourceDocumentTypeIRI;
 	}
 
 	/**
@@ -328,24 +339,13 @@ public class ObservationInfoDTO implements Serializable {
 		this.configurationDataList = configurationDataList;
 	}
 
-	/**
-	 * Hash code.
-	 *
-	 * @return the int
-	 */
 	@Override
 	public int hashCode() {
 		return Objects.hash(agentIRI, agentTypeIRI, agentVersion, configurationDataList, details, featureOfInterestIRI,
 				featureOfInterestTypeIRI, issues, metricUsedIRI, rankingFunctionIRI, scaleIRI, scaleTypeIRI,
-				sourceDocumentIRI, timestamp, value);
+				sourceDocumentIRI, sourceDocumentTypeIRI, timestamp, value);
 	}
 
-	/**
-	 * Equals.
-	 *
-	 * @param obj the obj
-	 * @return true, if successful
-	 */
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
@@ -365,19 +365,17 @@ public class ObservationInfoDTO implements Serializable {
 				&& Objects.equals(rankingFunctionIRI, other.rankingFunctionIRI)
 				&& Objects.equals(scaleIRI, other.scaleIRI) && Objects.equals(scaleTypeIRI, other.scaleTypeIRI)
 				&& Objects.equals(sourceDocumentIRI, other.sourceDocumentIRI)
+				&& Objects.equals(sourceDocumentTypeIRI, other.sourceDocumentTypeIRI)
 				&& Objects.equals(timestamp, other.timestamp) && Objects.equals(value, other.value);
 	}
 
-	/**
-	 * To string.
-	 *
-	 * @return the string
-	 */
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("ObservationInfoDTO [sourceDocumentIRI=");
 		builder.append(sourceDocumentIRI);
+		builder.append(", sourceDocumentTypeIRI=");
+		builder.append(sourceDocumentTypeIRI);
 		builder.append(", featureOfInterestIRI=");
 		builder.append(featureOfInterestIRI);
 		builder.append(", featureOfInterestTypeIRI=");
@@ -409,5 +407,7 @@ public class ObservationInfoDTO implements Serializable {
 		builder.append("]");
 		return builder.toString();
 	}
+
+
 
 }

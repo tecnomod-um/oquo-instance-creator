@@ -41,6 +41,7 @@ class InstanceCreatorTest {
 		// Fill observation data
 		/* Ontology version IRI if available; ontology IRI if not */
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl"); // Gene Ontology version 2021-02-01
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 
 		/*
 		 * Feature of interest - the IRI of any entity of the ontology (class,
@@ -157,7 +158,7 @@ class InstanceCreatorTest {
 
 		// Optionally you can check if the rdf data conforms the ontology
 		ValidationReport report = RDFValidator.validate(model, OQUO_HURON_IRI);
-		ShLib.printReport(report);  // Print report with detected violations.
+		//ShLib.printReport(report);  // Print report with detected violations.
 		assertFalse(report.conforms());
 
 		// Optionally, you can include a map with the prefixes to use. The Namespaces can provide this map.
@@ -167,7 +168,7 @@ class InstanceCreatorTest {
 		// You can use "TURTLE", "NTRIPLES", "TRIG", "RDFXML"...
 		// You can use a FileOutputStream instead of System.out to write to a file.
 		//model.write(System.out, "TURTLE");
-		model.write(System.out, "NTRIPLES");
+		//model.write(System.out, "NTRIPLES");
 	}
 
 	@Test
@@ -211,8 +212,8 @@ class InstanceCreatorTest {
 
 		Resource evaluationClass = model.createResource(Namespaces.EVAL_NS + "Evaluation");
 		assertEquals(1, model.listSubjectsWithProperty(RDF.type, evaluationClass).toList().size());
-		model.setNsPrefixes(Namespaces.getPrefixMap());
-		model.write(System.out, "TURTLE");
+//		model.setNsPrefixes(Namespaces.getPrefixMap());
+//		model.write(System.out, "TURTLE");
 
 	}
 
@@ -294,6 +295,7 @@ class InstanceCreatorTest {
 	private ObservationInfoDTO createObservation1() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/GO_0008150");
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#NamesPerClassMetric");
@@ -308,6 +310,7 @@ class InstanceCreatorTest {
 	private ObservationInfoDTO createObservation2() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/GO_0008150");
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#DescriptionsPerClassMetric");
@@ -322,6 +325,7 @@ class InstanceCreatorTest {
 	private ObservationInfoDTO createObservation3() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
 		observation.setFeatureOfInterestTypeIRI(OWL.Ontology.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#DescriptionsPerClassMetric");
@@ -336,6 +340,7 @@ class InstanceCreatorTest {
 	private ObservationInfoDTO createObservation4() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
 		observation.setFeatureOfInterestTypeIRI(OWL.Ontology.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-oquare#LackOfCohesionInMethodsMetric");
@@ -350,6 +355,7 @@ class InstanceCreatorTest {
 	private ObservationInfoDTO createObservation5() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
 		observation.setFeatureOfInterestTypeIRI(OWL.Ontology.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#DescriptionsPerClassMetric");
@@ -365,6 +371,7 @@ class InstanceCreatorTest {
 	private ObservationInfoDTO createObservation6() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
 		observation.setFeatureOfInterestTypeIRI(OWL.Ontology.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#DescriptionsPerClassMetric");
@@ -381,6 +388,7 @@ class InstanceCreatorTest {
 	private ObservationInfoDTO createObservation7() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
 		observation.setFeatureOfInterestTypeIRI(OWL.Ontology.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#DescriptionsPerClassMetric");

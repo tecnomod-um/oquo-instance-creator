@@ -13,7 +13,6 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
-import org.apache.jena.vocabulary.OWL;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 
@@ -229,6 +228,7 @@ public class InstanceCreator {
 		String featureOfInterestIRI = observationInfo.getFeatureOfInterestIRI();
 		String featureOfInterestTypeIRI = observationInfo.getFeatureOfInterestTypeIRI();
 		String sourceDocumentIRI = observationInfo.getSourceDocumentIRI();
+		String sourceDocumentTypeIRI = observationInfo.getSourceDocumentTypeIRI();
 		String metricUsedIRI = observationInfo.getMetricUsedIRI();
 		String scaleIRI = observationInfo.getScaleIRI();
 		String scaleTypeIRI = observationInfo.getScaleTypeIRI();
@@ -268,7 +268,10 @@ public class InstanceCreator {
 		 */
 		Property inputData = rdfModel.createProperty(INPUT_DATA);
 		if (sourceDocumentIRI != null) {
-			Resource evaluationInputData = rdfModel.createResource(sourceDocumentIRI, OWL.Ontology);
+			Resource evaluationInputData = rdfModel.createResource(sourceDocumentIRI);
+			if (sourceDocumentTypeIRI != null && !sourceDocumentTypeIRI.trim().isEmpty()) {
+				rdfModel.add(evaluationInputData, RDF.type, rdfModel.createResource(sourceDocumentTypeIRI));
+			}
 			rdfModel.add(evaluationInputData, RDF.type, rdfModel.createResource(EVALUATION_DATA));
 			rdfModel.add(evaluationInputData, RDF.type, rdfModel.createResource(EVALUATION_INPUT_DATA));
 			rdfModel.add(evaluation, inputData, evaluationInputData);

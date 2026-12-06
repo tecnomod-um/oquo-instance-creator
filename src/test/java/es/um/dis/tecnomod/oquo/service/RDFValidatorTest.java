@@ -32,7 +32,7 @@ class RDFValidatorTest {
 		assertFalse(model.isEmpty());
 
 		ValidationReport report = RDFValidator.validate(model, OQUO_HURON_IRI);
-		ShLib.printReport(report);
+		//ShLib.printReport(report);
 		assertTrue(report.conforms());
 	}
 
@@ -50,6 +50,7 @@ class RDFValidatorTest {
 	private ObservationInfoDTO createObservation1() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/GO_0008150");
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#NamesPerClassMetric");
@@ -64,6 +65,7 @@ class RDFValidatorTest {
 	private ObservationInfoDTO createObservation2() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/GO_0008150");
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#DescriptionsPerClassMetric");
@@ -78,6 +80,7 @@ class RDFValidatorTest {
 	private ObservationInfoDTO createObservation3() {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
 		observation.setFeatureOfInterestTypeIRI(OWL.Ontology.getURI());
 		observation.setMetricUsedIRI("https://purl.org/oquo-huron#DescriptionsPerClassMetric");

@@ -139,6 +139,7 @@ class InstanceCreatorChainedConversionsTest {
 	private ObservationInfoDTO observation(String inputScale, Object value) {
 		ObservationInfoDTO observation = new ObservationInfoDTO();
 		observation.setSourceDocumentIRI("http://purl.obolibrary.org/obo/go/releases/2021-02-01/go.owl");
+		observation.setSourceDocumentTypeIRI(OWL.Ontology.getURI());
 		observation.setFeatureOfInterestIRI("http://purl.obolibrary.org/obo/GO_0008150");
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
 		observation.setMetricUsedIRI(EX + "TestMetric");
